@@ -1,0 +1,33 @@
+task_type: "math"
+dataset_path: "data/gsm8k_sample.jsonl"
+
+llm:
+  provider: "mimo"
+  model: "mimo-v2.5-pro"
+  temperature: 0.2
+  max_tokens: 1024
+  api_key: "tp-cf0p5ru91k54nruckk30n693m5zbz72hovo16h8mv2t30p9k"
+  base_url: "https://token-plan-cn.xiaomimimo.com/v1"
+  timeout_seconds: 60.0
+  max_retries: 3
+
+search:
+  beam_size: 3
+  max_rounds: 3
+  max_nodes: 6
+  max_edges: 8
+  lambda_cost: 0.0001
+  mu_failure: 0.05
+
+experiment:
+  num_search_tasks: 20
+  num_eval_tasks: 50
+  num_runs: 1
+  output_dir: "outputs"
+  random_seed: 0
+  verbose: false
+
+task_name: "gsm8k_mimo"
+baselines:
+  - fixed_chain_math
+  - critic_refiner_math

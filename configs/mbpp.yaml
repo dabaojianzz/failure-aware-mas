@@ -1,0 +1,15 @@
+task:
+  name: mbpp_sample
+  type: code
+  data_path: data/mbpp_sample.jsonl
+  max_samples: 2
+  baselines:
+    - single_agent
+    - coder_verifier
+    - full_pipeline
+runtime:
+  llm_client: mock
+  output_dir: outputs
+evaluation:
+  mode: code_execution
+

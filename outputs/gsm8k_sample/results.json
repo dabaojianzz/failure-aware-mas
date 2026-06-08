@@ -1,0 +1,48 @@
+{
+  "single_agent": {
+    "name": "single_agent",
+    "total_tasks": 2,
+    "success_rate": 1.0,
+    "average_score": 1.0,
+    "average_tokens": 103.0,
+    "average_latency_ms": 0.0,
+    "failure_rate": 0.0,
+    "failure_type_counts": {}
+  },
+  "planner_solver": {
+    "name": "planner_solver",
+    "total_tasks": 2,
+    "success_rate": 0.0,
+    "average_score": 0.0,
+    "average_tokens": 334.5,
+    "average_latency_ms": 0.0,
+    "failure_rate": 1.0,
+    "failure_type_counts": {
+      "reasoning_failure": 2
+    }
+  },
+  "planner_solver_critic": {
+    "name": "planner_solver_critic",
+    "total_tasks": 2,
+    "success_rate": 0.0,
+    "average_score": 0.0,
+    "average_tokens": 816.0,
+    "average_latency_ms": 0.0,
+    "failure_rate": 1.0,
+    "failure_type_counts": {
+      "reasoning_failure": 2
+    }
+  },
+  "full_pipeline": {
+    "name": "full_pipeline",
+    "total_tasks": 2,
+    "success_rate": 0.0,
+    "average_score": 0.0,
+    "average_tokens": 1373.5,
+    "average_latency_ms": 0.0,
+    "failure_rate": 1.0,
+    "failure_type_counts": {
+      "reasoning_failure": 2
+    }
+  }
+}

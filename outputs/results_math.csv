@@ -1,0 +1,8 @@
+method,graph_id,accuracy,pass_rate,avg_token_cost,avg_llm_calls,avg_node_failure_count,avg_conflict_count,avg_verification_miss_count,avg_runtime,cost_adjusted_score
+single_agent,single_agent_math,1.0,,248.5,2.0,0.0,0.0,0.0,0.12054999979227432,0.7515000000000001
+fixed_chain,fixed_chain_math,1.0,,767.5,4.0,1.0,0.0,0.0,0.1327500003753812,0.13249999999999992
+critic_refiner,critic_refiner_math,1.0,,1281.0,6.0,1.0,0.0,0.0,0.1864499997736857,-0.3809999999999999
+parallel_solver,parallel_solver_math,1.0,,972.0,5.0,1.0,0.0,0.0,0.17034999996212719,-0.07199999999999998
+random_graph_search,parallel_solver_math,1.0,,971.5,5.0,1.0,0.0,0.0,0.15470000039385923,-0.07150000000000004
+score_only_beam_search,single_agent_math,1.0,,248.5,2.0,0.0,0.0,0.0,0.08030000003600435,0.7515000000000001
+failure_aware_beam_search,single_agent_math,1.0,,248.5,2.0,0.0,0.0,0.0,0.06929999972271617,0.7515000000000001

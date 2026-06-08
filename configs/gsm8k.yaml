@@ -1,0 +1,16 @@
+task:
+  name: gsm8k_sample
+  type: math
+  data_path: data/gsm8k_sample.jsonl
+  max_samples: 2
+  baselines:
+    - single_agent
+    - planner_solver
+    - planner_solver_critic
+    - full_pipeline
+runtime:
+  llm_client: mock
+  output_dir: outputs
+evaluation:
+  mode: exact_match
+

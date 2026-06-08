@@ -1,0 +1,221 @@
+{
+  "task": "gsm8k-1",
+  "graph": "planner_solver_critic",
+  "trace": {
+    "task_id": "gsm8k-1",
+    "graph_id": "planner_solver_critic",
+    "node_outputs": {
+      "planner": {
+        "agent_id": "planner",
+        "role": "planner",
+        "status": "success",
+        "content": {
+          "status": "success",
+          "task_summary": "Analyze quantities and derive the required result.",
+          "subtasks": [
+            {
+              "id": "s1",
+              "description": "Produce the primary solution candidate.",
+              "required_inputs": [
+                "task prompt"
+              ],
+              "expected_output": "candidate solution",
+              "dependencies": []
+            }
+          ],
+          "assumptions": [],
+          "risk_points": [],
+          "confidence": 0.82,
+          "latency_ms": 0.036500000078376615
+        },
+        "raw_text": "{\"status\": \"success\", \"task_summary\": \"Analyze quantities and derive the required result.\", \"subtasks\": [{\"id\": \"s1\", \"description\": \"Produce the primary solution candidate.\", \"required_inputs\": [\"task prompt\"], \"expected_output\": \"candidate solution\", \"dependencies\": []}], \"assumptions\": [], \"risk_points\": [], \"confidence\": 0.82}",
+        "confidence": 0.82,
+        "token_usage": {
+          "prompt_tokens": 44,
+          "completion_tokens": 83,
+          "total_tokens": 127
+        },
+        "error_message": null
+      },
+      "solver": {
+        "agent_id": "solver",
+        "role": "solver",
+        "status": "success",
+        "content": {
+          "status": "success",
+          "subtask_id": "s1",
+          "answer": "5",
+          "reasoning_summary": "Computed the answer from the quantities identified in the task.",
+          "used_inputs": [
+            "2",
+            "3",
+            "1",
+            "0",
+            "82",
+            "0",
+            "036500000078376615"
+          ],
+          "confidence": 0.78,
+          "latency_ms": 0.12420000007296039
+        },
+        "raw_text": "{\"status\": \"success\", \"subtask_id\": \"s1\", \"answer\": \"5\", \"reasoning_summary\": \"Computed the answer from the quantities identified in the task.\", \"used_inputs\": [\"2\", \"3\", \"1\", \"0\", \"82\", \"0\", \"036500000078376615\"], \"confidence\": 0.78}",
+        "confidence": 0.78,
+        "token_usage": {
+          "prompt_tokens": 148,
+          "completion_tokens": 58,
+          "total_tokens": 206
+        },
+        "error_message": null
+      },
+      "critic": {
+        "agent_id": "critic",
+        "role": "critic",
+        "status": "success",
+        "content": {
+          "status": "success",
+          "target_node": "unknown",
+          "verdict": "pass",
+          "failure_types": [],
+          "reason": "No major logical issues detected in the candidate output.",
+          "repair_suggestion": "",
+          "latency_ms": 0.026000000161729986
+        },
+        "raw_text": "{\"status\": \"success\", \"target_node\": \"unknown\", \"verdict\": \"pass\", \"failure_types\": [], \"reason\": \"No major logical issues detected in the candidate output.\", \"repair_suggestion\": \"\"}",
+        "confidence": null,
+        "token_usage": {
+          "prompt_tokens": 121,
+          "completion_tokens": 45,
+          "total_tokens": 166
+        },
+        "error_message": null
+      },
+      "aggregator": {
+        "agent_id": "aggregator",
+        "role": "aggregator",
+        "status": "success",
+        "content": {
+          "status": "success",
+          "final_answer": "5",
+          "final_code": "",
+          "used_subtasks": [
+            "s1"
+          ],
+          "conflicts_found": [],
+          "confidence": 0.8,
+          "latency_ms": 0.03440000000409782
+        },
+        "raw_text": "{\"status\": \"success\", \"final_answer\": \"5\", \"final_code\": \"\", \"used_subtasks\": [\"s1\"], \"conflicts_found\": [], \"confidence\": 0.8}",
+        "confidence": 0.8,
+        "token_usage": {
+          "prompt_tokens": 275,
+          "completion_tokens": 31,
+          "total_tokens": 306
+        },
+        "error_message": null
+      }
+    },
+    "edge_messages": [
+      {
+        "source": "planner",
+        "target": "solver",
+        "message": {
+          "status": "success",
+          "task_summary": "Analyze quantities and derive the required result.",
+          "subtasks": [
+            {
+              "id": "s1",
+              "description": "Produce the primary solution candidate.",
+              "required_inputs": [
+                "task prompt"
+              ],
+              "expected_output": "candidate solution",
+              "dependencies": []
+            }
+          ],
+          "assumptions": [],
+          "risk_points": [],
+          "confidence": 0.82,
+          "latency_ms": 0.036500000078376615
+        }
+      },
+      {
+        "source": "solver",
+        "target": "critic",
+        "message": {
+          "status": "success",
+          "subtask_id": "s1",
+          "answer": "5",
+          "reasoning_summary": "Computed the answer from the quantities identified in the task.",
+          "used_inputs": [
+            "2",
+            "3",
+            "1",
+            "0",
+            "82",
+            "0",
+            "036500000078376615"
+          ],
+          "confidence": 0.78,
+          "latency_ms": 0.12420000007296039
+        }
+      },
+      {
+        "source": "critic",
+        "target": "aggregator",
+        "message": {
+          "status": "success",
+          "target_node": "unknown",
+          "verdict": "pass",
+          "failure_types": [],
+          "reason": "No major logical issues detected in the candidate output.",
+          "repair_suggestion": "",
+          "latency_ms": 0.026000000161729986
+        }
+      }
+    ],
+    "final_output": {
+      "status": "success",
+      "final_answer": "5",
+      "final_code": "",
+      "used_subtasks": [
+        "s1"
+      ],
+      "conflicts_found": [],
+      "confidence": 0.8,
+      "latency_ms": 0.03440000000409782
+    },
+    "failures": [],
+    "metrics": {
+      "task_type": "math",
+      "total_tokens": 805,
+      "total_latency_ms": 0.2211000003171648,
+      "max_parallel_branches": 1,
+      "execution_order": [
+        "planner",
+        "solver",
+        "critic",
+        "aggregator"
+      ]
+    }
+  },
+  "result": {
+    "task_id": "gsm8k-1",
+    "task_type": "math",
+    "success": true,
+    "score": 1.0,
+    "predicted": "5",
+    "reference": "5",
+    "verifier_output": {
+      "match": true
+    },
+    "failure_types": [],
+    "total_tokens": 805,
+    "total_latency_ms": 0.2211000003171648,
+    "metadata": {}
+  },
+  "failure_report": {
+    "failure_types": [],
+    "failure_counts": {},
+    "notes": []
+  }
+}

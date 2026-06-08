@@ -1,0 +1,299 @@
+{
+  "project": "failure_aware_mas",
+  "runs": [
+    {
+      "artifacts": {
+        "result_json": "outputs/single_task_gsm8k-1_fixed_chain_math.json"
+      },
+      "config": {
+        "dataset_path": "data/gsm8k_sample.jsonl",
+        "experiment": {
+          "num_eval_tasks": 2,
+          "num_runs": 1,
+          "num_search_tasks": 2,
+          "output_dir": "outputs",
+          "random_seed": 0,
+          "verbose": false
+        },
+        "llm": {
+          "api_key": null,
+          "api_key_env": null,
+          "base_url": null,
+          "max_retries": 3,
+          "max_tokens": 1024,
+          "model": "mock-model",
+          "provider": "mock",
+          "temperature": 0.2,
+          "timeout_seconds": 60.0
+        },
+        "metadata": {
+          "baselines": [
+            "single_agent",
+            "planner_solver",
+            "planner_solver_critic",
+            "full_pipeline"
+          ],
+          "evaluation": {
+            "mode": "exact_match"
+          },
+          "max_samples": 2,
+          "raw_format": "legacy",
+          "task_name": "gsm8k_sample"
+        },
+        "search": {
+          "beam_size": 3,
+          "lambda_cost": 0.0001,
+          "max_edges": 8,
+          "max_nodes": 6,
+          "max_rounds": 3,
+          "mu_failure": 0.05,
+          "mutation_operators": []
+        },
+        "task_type": "math"
+      },
+      "run_id": "20260608T012056097085+0000_single_task_math_gsm8k_sample",
+      "run_type": "single_task",
+      "seed": 0,
+      "summary": {
+        "failure_types": [
+          "F2_TASK_DECOMPOSITION_MISSING"
+        ],
+        "graph_id": "fixed_chain_math",
+        "score": 1.0,
+        "success": true,
+        "task_id": "gsm8k-1"
+      },
+      "task_name": "gsm8k_sample",
+      "task_type": "math",
+      "timestamp": "2026-06-08T01:20:56.097085+00:00"
+    },
+    {
+      "artifacts": {
+        "result_json": "outputs/single_task_mbpp-1_fixed_chain_code.json"
+      },
+      "config": {
+        "dataset_path": "data/mbpp_sample.jsonl",
+        "experiment": {
+          "num_eval_tasks": 2,
+          "num_runs": 1,
+          "num_search_tasks": 2,
+          "output_dir": "outputs",
+          "random_seed": 0,
+          "verbose": false
+        },
+        "llm": {
+          "api_key": null,
+          "api_key_env": null,
+          "base_url": null,
+          "max_retries": 3,
+          "max_tokens": 1024,
+          "model": "mock-model",
+          "provider": "mock",
+          "temperature": 0.2,
+          "timeout_seconds": 60.0
+        },
+        "metadata": {
+          "baselines": [
+            "single_agent",
+            "coder_verifier",
+            "full_pipeline"
+          ],
+          "evaluation": {
+            "mode": "code_execution"
+          },
+          "max_samples": 2,
+          "raw_format": "legacy",
+          "task_name": "mbpp_sample"
+        },
+        "search": {
+          "beam_size": 3,
+          "lambda_cost": 0.0001,
+          "max_edges": 8,
+          "max_nodes": 6,
+          "max_rounds": 3,
+          "mu_failure": 0.05,
+          "mutation_operators": []
+        },
+        "task_type": "code"
+      },
+      "run_id": "20260608T012101344177+0000_single_task_code_mbpp_sample",
+      "run_type": "single_task",
+      "seed": 0,
+      "summary": {
+        "failure_types": [
+          "F2_TASK_DECOMPOSITION_MISSING",
+          "F8_INFORMATION_LOSS"
+        ],
+        "graph_id": "fixed_chain_code",
+        "score": 1.0,
+        "success": true,
+        "task_id": "mbpp-1"
+      },
+      "task_name": "mbpp_sample",
+      "task_type": "code",
+      "timestamp": "2026-06-08T01:21:01.344177+00:00"
+    },
+    {
+      "artifacts": {
+        "results_csv": "outputs/results_math.csv",
+        "traces_dir": "outputs/traces"
+      },
+      "config": {
+        "dataset_path": "data/gsm8k_sample.jsonl",
+        "experiment": {
+          "num_eval_tasks": 2,
+          "num_runs": 1,
+          "num_search_tasks": 2,
+          "output_dir": "outputs",
+          "random_seed": 0,
+          "verbose": false
+        },
+        "llm": {
+          "api_key": null,
+          "api_key_env": null,
+          "base_url": null,
+          "max_retries": 3,
+          "max_tokens": 1024,
+          "model": "mock-model",
+          "provider": "mock",
+          "temperature": 0.2,
+          "timeout_seconds": 60.0
+        },
+        "metadata": {
+          "baselines": [
+            "single_agent",
+            "planner_solver",
+            "planner_solver_critic",
+            "full_pipeline"
+          ],
+          "evaluation": {
+            "mode": "exact_match"
+          },
+          "max_samples": 2,
+          "raw_format": "legacy",
+          "task_name": "gsm8k_sample"
+        },
+        "search": {
+          "beam_size": 3,
+          "lambda_cost": 0.0001,
+          "max_edges": 8,
+          "max_nodes": 6,
+          "max_rounds": 3,
+          "mu_failure": 0.05,
+          "mutation_operators": []
+        },
+        "task_type": "math"
+      },
+      "run_id": "20260608T012102793155+0000_baselines_math_gsm8k_sample",
+      "run_type": "baselines",
+      "seed": 0,
+      "summary": {
+        "best_cost_adjusted_score": 0.7515000000000001,
+        "best_graph_id": "single_agent_math",
+        "best_method": "single_agent",
+        "methods": [
+          "single_agent",
+          "fixed_chain",
+          "critic_refiner",
+          "parallel_solver",
+          "random_graph_search",
+          "score_only_beam_search",
+          "failure_aware_beam_search"
+        ],
+        "num_methods": 7,
+        "num_tasks": 2
+      },
+      "task_name": "gsm8k_sample",
+      "task_type": "math",
+      "timestamp": "2026-06-08T01:21:02.793155+00:00"
+    },
+    {
+      "artifacts": {
+        "search_result_json": "outputs/search_gsm8k_sample.json"
+      },
+      "config": {
+        "search": {
+          "beam_size": 2,
+          "lambda_cost": 0.001,
+          "max_edges": 8,
+          "max_nodes": 6,
+          "max_rounds": 2,
+          "mu_failure": 0.5,
+          "mutation_operators": [
+            "add_critic",
+            "add_refiner",
+            "bypass_critic"
+          ]
+        },
+        "task": {
+          "dataset_path": "data/gsm8k_sample.jsonl",
+          "experiment": {
+            "num_eval_tasks": 2,
+            "num_runs": 1,
+            "num_search_tasks": 2,
+            "output_dir": "outputs",
+            "random_seed": 0,
+            "verbose": false
+          },
+          "llm": {
+            "api_key": null,
+            "api_key_env": null,
+            "base_url": null,
+            "max_retries": 3,
+            "max_tokens": 1024,
+            "model": "mock-model",
+            "provider": "mock",
+            "temperature": 0.2,
+            "timeout_seconds": 60.0
+          },
+          "metadata": {
+            "baselines": [
+              "single_agent",
+              "planner_solver",
+              "planner_solver_critic",
+              "full_pipeline"
+            ],
+            "evaluation": {
+              "mode": "exact_match"
+            },
+            "max_samples": 2,
+            "raw_format": "legacy",
+            "task_name": "gsm8k_sample"
+          },
+          "search": {
+            "beam_size": 3,
+            "lambda_cost": 0.0001,
+            "max_edges": 8,
+            "max_nodes": 6,
+            "max_rounds": 3,
+            "mu_failure": 0.05,
+            "mutation_operators": []
+          },
+          "task_type": "math"
+        }
+      },
+      "run_id": "20260608T012133603751+0000_search_math_gsm8k_sample",
+      "run_type": "search",
+      "seed": 0,
+      "summary": {
+        "best_graph_id": "single_agent",
+        "num_rounds": 2,
+        "num_search_tasks": 2,
+        "selected_graph_ids_by_round": [
+          [
+            "single_agent",
+            "planner_solver"
+          ],
+          [
+            "single_agent",
+            "planner_solver"
+          ]
+        ]
+      },
+      "task_name": "gsm8k_sample",
+      "task_type": "math",
+      "timestamp": "2026-06-08T01:21:33.603751+00:00"
+    }
+  ],
+  "schema_version": "1.0"
+}

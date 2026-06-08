@@ -1,0 +1,98 @@
+{
+  "edge_messages": [
+    {
+      "message": {
+        "answer": "5",
+        "confidence": 0.78,
+        "latency_ms": 0.06209999992279336,
+        "reasoning_summary": "Computed the answer from the quantities identified in the task.",
+        "status": "success",
+        "subtask_id": "s1",
+        "used_inputs": [
+          "2",
+          "3"
+        ]
+      },
+      "source": "solver",
+      "status": "success",
+      "target": "aggregator"
+    }
+  ],
+  "failures": [],
+  "final_output": {
+    "confidence": 0.8,
+    "conflicts_found": [],
+    "final_answer": "5",
+    "final_code": "",
+    "latency_ms": 0.023600000076839933,
+    "status": "success",
+    "used_subtasks": [
+      "s1"
+    ]
+  },
+  "graph_id": "single_agent_math",
+  "metrics": {
+    "execution_order": [
+      "solver",
+      "aggregator"
+    ],
+    "failed_nodes": [],
+    "global_context": {},
+    "max_parallel_branches": 1,
+    "task_type": "math",
+    "total_latency_ms": 0.08569999999963329,
+    "total_tokens": 251
+  },
+  "node_outputs": {
+    "aggregator": {
+      "agent_id": "aggregator",
+      "confidence": 0.8,
+      "content": {
+        "confidence": 0.8,
+        "conflicts_found": [],
+        "final_answer": "5",
+        "final_code": "",
+        "latency_ms": 0.023600000076839933,
+        "status": "success",
+        "used_subtasks": [
+          "s1"
+        ]
+      },
+      "error_message": null,
+      "raw_text": "{\"status\": \"success\", \"final_answer\": \"5\", \"final_code\": \"\", \"used_subtasks\": [\"s1\"], \"conflicts_found\": [], \"confidence\": 0.8}",
+      "role": "aggregator",
+      "status": "success",
+      "token_usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 116,
+        "total_tokens": 147
+      }
+    },
+    "solver": {
+      "agent_id": "solver",
+      "confidence": 0.78,
+      "content": {
+        "answer": "5",
+        "confidence": 0.78,
+        "latency_ms": 0.06209999992279336,
+        "reasoning_summary": "Computed the answer from the quantities identified in the task.",
+        "status": "success",
+        "subtask_id": "s1",
+        "used_inputs": [
+          "2",
+          "3"
+        ]
+      },
+      "error_message": null,
+      "raw_text": "{\"status\": \"success\", \"subtask_id\": \"s1\", \"answer\": \"5\", \"reasoning_summary\": \"Computed the answer from the quantities identified in the task.\", \"used_inputs\": [\"2\", \"3\"], \"confidence\": 0.78}",
+      "role": "solver",
+      "status": "success",
+      "token_usage": {
+        "completion_tokens": 47,
+        "prompt_tokens": 57,
+        "total_tokens": 104
+      }
+    }
+  },
+  "task_id": "gsm8k-1"
+}

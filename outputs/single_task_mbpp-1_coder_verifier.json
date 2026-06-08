@@ -1,0 +1,160 @@
+{
+  "task": "mbpp-1",
+  "graph": "coder_verifier",
+  "trace": {
+    "task_id": "mbpp-1",
+    "graph_id": "coder_verifier",
+    "node_outputs": {
+      "coder": {
+        "agent_id": "coder",
+        "role": "coder",
+        "status": "success",
+        "content": {
+          "status": "success",
+          "code": "def add(a, b):\n    return a + b\n",
+          "reasoning_summary": "Implemented the requested Python function directly from the task contract.",
+          "edge_cases_considered": [
+            "empty inputs are not applicable",
+            "negative numbers when arithmetic is involved"
+          ],
+          "confidence": 0.76,
+          "latency_ms": 0.04340000009506184
+        },
+        "raw_text": "{\"status\": \"success\", \"code\": \"def add(a, b):\\n    return a + b\\n\", \"reasoning_summary\": \"Implemented the requested Python function directly from the task contract.\", \"edge_cases_considered\": [\"empty inputs are not applicable\", \"negative numbers when arithmetic is involved\"], \"confidence\": 0.76}",
+        "confidence": 0.76,
+        "token_usage": {
+          "prompt_tokens": 43,
+          "completion_tokens": 74,
+          "total_tokens": 117
+        },
+        "error_message": null
+      },
+      "verifier": {
+        "agent_id": "verifier",
+        "role": "verifier",
+        "status": "success",
+        "content": {
+          "status": "success",
+          "verdict": "pass",
+          "checked_items": [
+            "syntax",
+            "unit_tests"
+          ],
+          "detected_errors": [],
+          "can_accept": true
+        },
+        "raw_text": "{\"status\": \"success\", \"verdict\": \"pass\", \"checked_items\": [\"syntax\", \"unit_tests\"], \"detected_errors\": [], \"can_accept\": true}",
+        "confidence": 1.0,
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "error_message": null
+      },
+      "aggregator": {
+        "agent_id": "aggregator",
+        "role": "aggregator",
+        "status": "success",
+        "content": {
+          "status": "success",
+          "final_answer": "",
+          "final_code": "def add(a, b):\n    return a + b\n",
+          "used_subtasks": [],
+          "conflicts_found": [],
+          "confidence": 0.79,
+          "latency_ms": 0.04080000007888884
+        },
+        "raw_text": "{\"status\": \"success\", \"final_answer\": \"\", \"final_code\": \"def add(a, b):\\n    return a + b\\n\", \"used_subtasks\": [], \"conflicts_found\": [], \"confidence\": 0.79}",
+        "confidence": 0.79,
+        "token_usage": {
+          "prompt_tokens": 169,
+          "completion_tokens": 39,
+          "total_tokens": 208
+        },
+        "error_message": null
+      }
+    },
+    "edge_messages": [
+      {
+        "source": "coder",
+        "target": "verifier",
+        "message": {
+          "status": "success",
+          "code": "def add(a, b):\n    return a + b\n",
+          "reasoning_summary": "Implemented the requested Python function directly from the task contract.",
+          "edge_cases_considered": [
+            "empty inputs are not applicable",
+            "negative numbers when arithmetic is involved"
+          ],
+          "confidence": 0.76,
+          "latency_ms": 0.04340000009506184
+        }
+      },
+      {
+        "source": "verifier",
+        "target": "aggregator",
+        "message": {
+          "status": "success",
+          "verdict": "pass",
+          "checked_items": [
+            "syntax",
+            "unit_tests"
+          ],
+          "detected_errors": [],
+          "can_accept": true
+        }
+      }
+    ],
+    "final_output": {
+      "status": "success",
+      "final_answer": "",
+      "final_code": "def add(a, b):\n    return a + b\n",
+      "used_subtasks": [],
+      "conflicts_found": [],
+      "confidence": 0.79,
+      "latency_ms": 0.04080000007888884
+    },
+    "failures": [],
+    "metrics": {
+      "task_type": "code",
+      "total_tokens": 325,
+      "total_latency_ms": 0.08420000017395068,
+      "max_parallel_branches": 1,
+      "execution_order": [
+        "coder",
+        "verifier",
+        "aggregator"
+      ]
+    }
+  },
+  "result": {
+    "task_id": "mbpp-1",
+    "task_type": "code",
+    "success": true,
+    "score": 1.0,
+    "predicted": "def add(a, b):\n    return a + b\n",
+    "reference": [
+      "assert add(2, 3) == 5",
+      "assert add(-1, 1) == 0"
+    ],
+    "verifier_output": {
+      "passed": true,
+      "total_tests": 2,
+      "passed_tests": 2,
+      "error": null,
+      "locals_snapshot": {
+        "add": "<function add at 0x000002AE66573BA0>"
+      }
+    },
+    "failure_types": [],
+    "total_tokens": 325,
+    "total_latency_ms": 0.08420000017395068,
+    "metadata": {}
+  },
+  "failure_report": {
+    "failure_types": [],
+    "failure_counts": {},
+    "notes": []
+  }
+}

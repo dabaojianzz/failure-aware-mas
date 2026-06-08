@@ -1,0 +1,413 @@
+{
+  "config": {
+    "dataset_path": "data/mbpp_sample.jsonl",
+    "experiment": {
+      "num_eval_tasks": 2,
+      "num_runs": 1,
+      "num_search_tasks": 2,
+      "output_dir": "outputs",
+      "random_seed": 0,
+      "verbose": false
+    },
+    "llm": {
+      "api_key": null,
+      "api_key_env": null,
+      "base_url": null,
+      "max_retries": 3,
+      "max_tokens": 1024,
+      "model": "mock-model",
+      "provider": "mock",
+      "temperature": 0.2,
+      "timeout_seconds": 60.0
+    },
+    "metadata": {
+      "baselines": [
+        "single_agent",
+        "coder_verifier",
+        "full_pipeline"
+      ],
+      "evaluation": {
+        "mode": "code_execution"
+      },
+      "max_samples": 2,
+      "raw_format": "legacy",
+      "task_name": "mbpp_sample"
+    },
+    "search": {
+      "beam_size": 3,
+      "lambda_cost": 0.0001,
+      "max_edges": 8,
+      "max_nodes": 6,
+      "max_rounds": 3,
+      "mu_failure": 0.05,
+      "mutation_operators": []
+    },
+    "task_type": "code"
+  },
+  "failure_report": {
+    "failure_counts": {
+      "F2_TASK_DECOMPOSITION_MISSING": 1,
+      "F8_INFORMATION_LOSS": 1
+    },
+    "failure_types": [
+      "F2_TASK_DECOMPOSITION_MISSING",
+      "F8_INFORMATION_LOSS"
+    ],
+    "notes": [
+      "Planner decomposition is missing required task structure.",
+      "Downstream node did not explicitly reference planner subtask structure."
+    ]
+  },
+  "graph": {
+    "edges": [
+      [
+        "planner",
+        "coder"
+      ],
+      [
+        "coder",
+        "verifier"
+      ],
+      [
+        "verifier",
+        "aggregator"
+      ]
+    ],
+    "entry_node": "planner",
+    "exit_node": "aggregator",
+    "graph_id": "fixed_chain_code",
+    "nodes": {
+      "aggregator": {
+        "config": {},
+        "node_id": "aggregator",
+        "prompt_template": "aggregator: {prompt}",
+        "role": "aggregator"
+      },
+      "coder": {
+        "config": {},
+        "node_id": "coder",
+        "prompt_template": "coder: {prompt}",
+        "role": "coder"
+      },
+      "planner": {
+        "config": {},
+        "node_id": "planner",
+        "prompt_template": "planner: {prompt}",
+        "role": "planner"
+      },
+      "verifier": {
+        "config": {},
+        "node_id": "verifier",
+        "prompt_template": "verifier: {prompt}",
+        "role": "verifier"
+      }
+    }
+  },
+  "result": {
+    "failure_types": [
+      "F2_TASK_DECOMPOSITION_MISSING",
+      "F8_INFORMATION_LOSS"
+    ],
+    "metadata": {},
+    "predicted": "def add(a, b):\n    return a + b\n",
+    "reference": [
+      "assert add(2, 3) == 5",
+      "assert add(-1, 1) == 0"
+    ],
+    "score": 1.0,
+    "success": true,
+    "task_id": "mbpp-1",
+    "task_type": "code",
+    "total_latency_ms": 0.15330000042013125,
+    "total_tokens": 631,
+    "verifier_output": {
+      "error_message": null,
+      "pass_rate": 1.0,
+      "syntax_ok": true,
+      "tests_passed": 2,
+      "total_tests": 2
+    }
+  },
+  "seed": 0,
+  "task": {
+    "answer": null,
+    "metadata": {
+      "dataset": "mbpp",
+      "entry_point": "add",
+      "tests": [
+        "assert add(2, 3) == 5",
+        "assert add(-1, 1) == 0"
+      ]
+    },
+    "prompt": "Write a function add(a, b) that returns the sum.",
+    "task_id": "mbpp-1",
+    "task_type": "code",
+    "tests": [
+      "assert add(2, 3) == 5",
+      "assert add(-1, 1) == 0"
+    ]
+  },
+  "trace": {
+    "edge_messages": [
+      {
+        "message": {
+          "assumptions": [],
+          "confidence": 0.82,
+          "latency_ms": 0.04600000011123484,
+          "risk_points": [],
+          "status": "success",
+          "subtasks": [
+            {
+              "dependencies": [],
+              "description": "Produce the primary solution candidate.",
+              "expected_output": "candidate solution",
+              "id": "s1",
+              "required_inputs": [
+                "task prompt"
+              ]
+            }
+          ],
+          "task_summary": "Analyze function contract and implementation needs."
+        },
+        "source": "planner",
+        "status": "success",
+        "target": "coder"
+      },
+      {
+        "message": {
+          "code": "def add(a, b):\n    return a + b\n",
+          "confidence": 0.76,
+          "edge_cases_considered": [
+            "empty inputs are not applicable",
+            "negative numbers when arithmetic is involved"
+          ],
+          "latency_ms": 0.04400000034365803,
+          "reasoning_summary": "Implemented the requested Python function directly from the task contract.",
+          "status": "success"
+        },
+        "source": "coder",
+        "status": "success",
+        "target": "verifier"
+      },
+      {
+        "message": {
+          "can_accept": true,
+          "checked_items": [
+            "syntax",
+            "unit_tests"
+          ],
+          "detected_errors": [],
+          "status": "success",
+          "verdict": "pass"
+        },
+        "source": "verifier",
+        "status": "success",
+        "target": "aggregator"
+      }
+    ],
+    "failures": [
+      {
+        "description": "Planner decomposition is missing required task structure.",
+        "edge": null,
+        "evidence": {
+          "planner_output": {
+            "assumptions": [],
+            "confidence": 0.82,
+            "latency_ms": 0.04600000011123484,
+            "risk_points": [],
+            "status": "success",
+            "subtasks": [
+              {
+                "dependencies": [],
+                "description": "Produce the primary solution candidate.",
+                "expected_output": "candidate solution",
+                "id": "s1",
+                "required_inputs": [
+                  "task prompt"
+                ]
+              }
+            ],
+            "task_summary": "Analyze function contract and implementation needs."
+          },
+          "task_type": "code"
+        },
+        "failure_id": "mbpp-1:F2_TASK_DECOMPOSITION_MISSING:1",
+        "failure_type": "F2_TASK_DECOMPOSITION_MISSING",
+        "node_id": "planner",
+        "severity": "high"
+      },
+      {
+        "description": "Downstream node did not explicitly reference planner subtask structure.",
+        "edge": null,
+        "evidence": {
+          "planner_message": {
+            "assumptions": [],
+            "confidence": 0.82,
+            "latency_ms": 0.04600000011123484,
+            "risk_points": [],
+            "status": "success",
+            "subtasks": [
+              {
+                "dependencies": [],
+                "description": "Produce the primary solution candidate.",
+                "expected_output": "candidate solution",
+                "id": "s1",
+                "required_inputs": [
+                  "task prompt"
+                ]
+              }
+            ],
+            "task_summary": "Analyze function contract and implementation needs."
+          },
+          "target_output": {
+            "code": "def add(a, b):\n    return a + b\n",
+            "confidence": 0.76,
+            "edge_cases_considered": [
+              "empty inputs are not applicable",
+              "negative numbers when arithmetic is involved"
+            ],
+            "latency_ms": 0.04400000034365803,
+            "reasoning_summary": "Implemented the requested Python function directly from the task contract.",
+            "status": "success"
+          }
+        },
+        "failure_id": "mbpp-1:F8_INFORMATION_LOSS:1",
+        "failure_type": "F8_INFORMATION_LOSS",
+        "node_id": "coder",
+        "severity": "low"
+      }
+    ],
+    "final_output": {
+      "confidence": 0.79,
+      "conflicts_found": [],
+      "final_answer": "",
+      "final_code": "def add(a, b):\n    return a + b\n",
+      "latency_ms": 0.06329999996523838,
+      "status": "success",
+      "used_subtasks": [
+        "s1"
+      ]
+    },
+    "graph_id": "fixed_chain_code",
+    "metrics": {
+      "execution_order": [
+        "planner",
+        "coder",
+        "verifier",
+        "aggregator"
+      ],
+      "failed_nodes": [],
+      "global_context": {},
+      "max_parallel_branches": 1,
+      "task_type": "code",
+      "total_latency_ms": 0.15330000042013125,
+      "total_tokens": 631
+    },
+    "node_outputs": {
+      "aggregator": {
+        "agent_id": "aggregator",
+        "confidence": 0.79,
+        "content": {
+          "confidence": 0.79,
+          "conflicts_found": [],
+          "final_answer": "",
+          "final_code": "def add(a, b):\n    return a + b\n",
+          "latency_ms": 0.06329999996523838,
+          "status": "success",
+          "used_subtasks": [
+            "s1"
+          ]
+        },
+        "error_message": null,
+        "raw_text": "{\"status\": \"success\", \"final_answer\": \"\", \"final_code\": \"def add(a, b):\\n    return a + b\\n\", \"used_subtasks\": [\"s1\"], \"conflicts_found\": [], \"confidence\": 0.79}",
+        "role": "aggregator",
+        "status": "success",
+        "token_usage": {
+          "completion_tokens": 40,
+          "prompt_tokens": 262,
+          "total_tokens": 302
+        }
+      },
+      "coder": {
+        "agent_id": "coder",
+        "confidence": 0.76,
+        "content": {
+          "code": "def add(a, b):\n    return a + b\n",
+          "confidence": 0.76,
+          "edge_cases_considered": [
+            "empty inputs are not applicable",
+            "negative numbers when arithmetic is involved"
+          ],
+          "latency_ms": 0.04400000034365803,
+          "reasoning_summary": "Implemented the requested Python function directly from the task contract.",
+          "status": "success"
+        },
+        "error_message": null,
+        "raw_text": "{\"status\": \"success\", \"code\": \"def add(a, b):\\n    return a + b\\n\", \"reasoning_summary\": \"Implemented the requested Python function directly from the task contract.\", \"edge_cases_considered\": [\"empty inputs are not applicable\", \"negative numbers when arithmetic is involved\"], \"confidence\": 0.76}",
+        "role": "coder",
+        "status": "success",
+        "token_usage": {
+          "completion_tokens": 74,
+          "prompt_tokens": 134,
+          "total_tokens": 208
+        }
+      },
+      "planner": {
+        "agent_id": "planner",
+        "confidence": 0.82,
+        "content": {
+          "assumptions": [],
+          "confidence": 0.82,
+          "latency_ms": 0.04600000011123484,
+          "risk_points": [],
+          "status": "success",
+          "subtasks": [
+            {
+              "dependencies": [],
+              "description": "Produce the primary solution candidate.",
+              "expected_output": "candidate solution",
+              "id": "s1",
+              "required_inputs": [
+                "task prompt"
+              ]
+            }
+          ],
+          "task_summary": "Analyze function contract and implementation needs."
+        },
+        "error_message": null,
+        "raw_text": "{\"status\": \"success\", \"task_summary\": \"Analyze function contract and implementation needs.\", \"subtasks\": [{\"id\": \"s1\", \"description\": \"Produce the primary solution candidate.\", \"required_inputs\": [\"task prompt\"], \"expected_output\": \"candidate solution\", \"dependencies\": []}], \"assumptions\": [], \"risk_points\": [], \"confidence\": 0.82}",
+        "role": "planner",
+        "status": "success",
+        "token_usage": {
+          "completion_tokens": 83,
+          "prompt_tokens": 38,
+          "total_tokens": 121
+        }
+      },
+      "verifier": {
+        "agent_id": "verifier",
+        "confidence": 1.0,
+        "content": {
+          "can_accept": true,
+          "checked_items": [
+            "syntax",
+            "unit_tests"
+          ],
+          "detected_errors": [],
+          "status": "success",
+          "verdict": "pass"
+        },
+        "error_message": null,
+        "raw_text": "{\"status\": \"success\", \"verdict\": \"pass\", \"checked_items\": [\"syntax\", \"unit_tests\"], \"detected_errors\": [], \"can_accept\": true}",
+        "role": "verifier",
+        "status": "success",
+        "token_usage": {
+          "completion_tokens": 0,
+          "prompt_tokens": 0,
+          "total_tokens": 0
+        }
+      }
+    },
+    "task_id": "mbpp-1"
+  }
+}

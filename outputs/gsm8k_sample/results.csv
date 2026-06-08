@@ -1,0 +1,5 @@
+name,total_tasks,success_rate,average_score,average_tokens,average_latency_ms,failure_rate
+single_agent,2,1.0,1.0,103.0,0.0,0.0
+planner_solver,2,0.0,0.0,334.5,0.0,1.0
+planner_solver_critic,2,0.0,0.0,816.0,0.0,1.0
+full_pipeline,2,0.0,0.0,1373.5,0.0,1.0

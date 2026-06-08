@@ -1,0 +1,162 @@
+{
+  "best_graph": {
+    "edges": [],
+    "entry_node": "solver",
+    "exit_node": "solver",
+    "graph_id": "single_agent",
+    "nodes": {
+      "solver": {
+        "config": {},
+        "node_id": "solver",
+        "prompt_template": "solver: {prompt}",
+        "role": "solver"
+      }
+    }
+  },
+  "config": {
+    "dataset_path": "data/gsm8k_sample.jsonl",
+    "experiment": {
+      "num_eval_tasks": 2,
+      "num_runs": 1,
+      "num_search_tasks": 2,
+      "output_dir": "outputs",
+      "random_seed": 0,
+      "verbose": false
+    },
+    "llm": {
+      "api_key": null,
+      "api_key_env": null,
+      "base_url": null,
+      "max_retries": 3,
+      "max_tokens": 1024,
+      "model": "mock-model",
+      "provider": "mock",
+      "temperature": 0.2,
+      "timeout_seconds": 60.0
+    },
+    "metadata": {
+      "baselines": [
+        "single_agent",
+        "planner_solver",
+        "planner_solver_critic",
+        "full_pipeline"
+      ],
+      "evaluation": {
+        "mode": "exact_match"
+      },
+      "max_samples": 2,
+      "raw_format": "legacy",
+      "task_name": "gsm8k_sample"
+    },
+    "search": {
+      "beam_size": 3,
+      "lambda_cost": 0.0001,
+      "max_edges": 8,
+      "max_nodes": 6,
+      "max_rounds": 3,
+      "mu_failure": 0.05,
+      "mutation_operators": []
+    },
+    "task_type": "math"
+  },
+  "search": {
+    "beam_size": 2,
+    "lambda_cost": 0.001,
+    "max_edges": 8,
+    "max_nodes": 6,
+    "max_rounds": 2,
+    "mu_failure": 0.5,
+    "mutation_operators": [
+      "add_critic",
+      "add_refiner",
+      "bypass_critic"
+    ]
+  },
+  "search_history": [
+    {
+      "evaluated_graphs": [
+        {
+          "avg_cost": 103.0,
+          "avg_failure": 0.0,
+          "avg_score": 1.0,
+          "failure_stats": {},
+          "graph_id": "single_agent",
+          "objective": 0.897
+        },
+        {
+          "avg_cost": 330.0,
+          "avg_failure": 1.0,
+          "avg_score": 1.0,
+          "failure_stats": {
+            "F2_TASK_DECOMPOSITION_MISSING": 2
+          },
+          "graph_id": "planner_solver",
+          "objective": 0.16999999999999993
+        },
+        {
+          "avg_cost": 798.5,
+          "avg_failure": 1.0,
+          "avg_score": 1.0,
+          "failure_stats": {
+            "F2_TASK_DECOMPOSITION_MISSING": 2
+          },
+          "graph_id": "planner_solver_critic",
+          "objective": -0.2985
+        },
+        {
+          "avg_cost": 1124.5,
+          "avg_failure": 1.0,
+          "avg_score": 1.0,
+          "failure_stats": {
+            "F2_TASK_DECOMPOSITION_MISSING": 2
+          },
+          "graph_id": "planner_solver_critic__add_refiner_after_critic",
+          "objective": -0.6245
+        },
+        {
+          "avg_cost": 1341.5,
+          "avg_failure": 1.0,
+          "avg_score": 1.0,
+          "failure_stats": {
+            "F2_TASK_DECOMPOSITION_MISSING": 2
+          },
+          "graph_id": "full_pipeline",
+          "objective": -0.8415000000000001
+        }
+      ],
+      "round": 1,
+      "selected_graph_ids": [
+        "single_agent",
+        "planner_solver"
+      ]
+    },
+    {
+      "evaluated_graphs": [
+        {
+          "avg_cost": 103.0,
+          "avg_failure": 0.0,
+          "avg_score": 1.0,
+          "failure_stats": {},
+          "graph_id": "single_agent",
+          "objective": 0.897
+        },
+        {
+          "avg_cost": 330.0,
+          "avg_failure": 1.0,
+          "avg_score": 1.0,
+          "failure_stats": {
+            "F2_TASK_DECOMPOSITION_MISSING": 2
+          },
+          "graph_id": "planner_solver",
+          "objective": 0.16999999999999993
+        }
+      ],
+      "round": 2,
+      "selected_graph_ids": [
+        "single_agent",
+        "planner_solver"
+      ]
+    }
+  ],
+  "seed": 0
+}
